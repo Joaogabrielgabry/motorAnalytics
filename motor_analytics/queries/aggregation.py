@@ -1,7 +1,3 @@
-# ============================================================
-#  queries/aggregation.py
-#  Todas as 12 queries do enunciado
-# ============================================================
 from structures.hash_table import HashTable
 from structures.heap import MinHeap, top_k
 from algorithms.sorting import bubble_sort, merge_sort, benchmark_sorts

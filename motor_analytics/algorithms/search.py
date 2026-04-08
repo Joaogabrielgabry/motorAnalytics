@@ -1,11 +1,3 @@
-# ============================================================
-#  Algoritmos de Pesquisa — implementados do zero
-#  1. Busca Binária  (O(log n))
-#  2. KMP — Knuth-Morris-Pratt  (O(n + m))
-# ============================================================
-
-
-# ── 1. BUSCA BINÁRIA ─────────────────────────────────────────
 def binary_search(arr, target, key=None):
     """
     Pesquisa binária em lista ORDENADA.
@@ -16,30 +8,22 @@ def binary_search(arr, target, key=None):
 
     Retorna o índice do elemento encontrado ou -1.
     """
-
-    # Define função de acesso ao valor
     get = key if key else lambda x: x
-
-    # Ponteiros inicial e final
     left = 0
     right = len(arr) - 1
-
-    # Enquanto houver intervalo de busca
     while left <= right:
-        mid = (left + right) // 2   # meio
-        val = get(arr[mid])         # valor no meio
+        mid = (left + right) // 2
+        val = get(arr[mid])  
 
         if val == target:
-            return mid              # encontrou
+            return mid    
         elif val < target:
-            left = mid + 1          # busca na direita
+            left = mid + 1     
         else:
-            right = mid - 1         # busca na esquerda
+            right = mid - 1     
 
-    return -1                       # não encontrado
+    return -1                
 
-
-# ── BUSCA BINÁRIA POR INTERVALO ─────────────────────────────
 def binary_search_range(arr, lo, hi, key=None):
     """
     Retorna todos os elementos cujo valor está no intervalo [lo, hi].
@@ -49,8 +33,6 @@ def binary_search_range(arr, lo, hi, key=None):
     """
 
     get = key if key else lambda x: x
-
-    # ── encontra início do intervalo ──
     left, right = 0, len(arr)
 
     while left < right:
@@ -62,8 +44,6 @@ def binary_search_range(arr, lo, hi, key=None):
             right = mid
 
     start = left
-
-    # ── encontra fim do intervalo ──
     left, right = 0, len(arr)
 
     while left < right:
@@ -75,12 +55,7 @@ def binary_search_range(arr, lo, hi, key=None):
             right = mid
 
     end = left
-
-    # Retorna fatia da lista
     return arr[start:end]
-
-
-# ── 2. KMP (Knuth-Morris-Pratt) ─────────────────────────────
 
 def _build_failure(pattern):
     """
@@ -91,18 +66,13 @@ def _build_failure(pattern):
     """
 
     m = len(pattern)
-
-    # Lista de falhas (mesmo tamanho do padrão)
     fail = [0] * m
 
-    j = 0  # tamanho do prefixo atual
+    j = 0
 
     for i in range(1, m):
-        # Enquanto não bate, volta na tabela
         while j > 0 and pattern[i] != pattern[j]:
             j = fail[j - 1]
-
-        # Se bate, aumenta prefixo
         if pattern[i] == pattern[j]:
             j += 1
 
@@ -122,33 +92,20 @@ def kmp_search(text, pattern):
     """
 
     n, m = len(text), len(pattern)
-
-    # Casos inválidos
     if m == 0 or n < m:
         return []
-
-    # Pré-processamento do padrão
     fail = _build_failure(pattern)
 
     result = []
-    j = 0  # posição no padrão
-
-    # Percorre o texto
+    j = 0 
     for i in range(n):
-
-        # Enquanto não bate, volta usando tabela
         while j > 0 and text[i] != pattern[j]:
             j = fail[j - 1]
 
-        # Se bate, avança
         if text[i] == pattern[j]:
             j += 1
-
-        # Se completou o padrão
         if j == m:
             result.append(i - m + 1)
-
-            # Continua buscando
             j = fail[j - 1]
 
     return result

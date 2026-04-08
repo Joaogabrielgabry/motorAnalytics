@@ -1,4 +1,3 @@
-# Importa todas as funções de consulta (queries)
 from queries.aggregation import (
     q1_ocupacao_por_zona,
     q2_media_permanencia,
@@ -14,12 +13,7 @@ from queries.aggregation import (
     q12_perfil_demografico,
     run_benchmark,
 )
-
-# Função para medir tempo de execução
 from utils.helpers import measure_time
-
-
-# Menu exibido para o usuário
 MENU = """
 ╔══════════════════════════════════════════════════════╗
 ║         MOTOR DE ANALYTICS — DADOS DE RETALHO        ║
@@ -43,14 +37,9 @@ MENU = """
 
 
 def start_menu(events, idx_zone, idx_date, idx_type, idx_zone_date, zones, zone_types):
-    # Loop infinito até o usuário sair
     while True:
         print(MENU)
-
-        # Lê opção do usuário
         opcao = input("  Escolha: ").strip().lower()
-
-        # Dicionário que liga opção → função
         dispatch = {
             "1":  lambda: q1_ocupacao_por_zona(events, idx_zone, idx_date, zones, zone_types),
             "2":  lambda: q2_media_permanencia(events, idx_zone, zones),
@@ -67,22 +56,15 @@ def start_menu(events, idx_zone, idx_date, idx_type, idx_zone_date, zones, zone_
             "b":  lambda: run_benchmark(events),
             "0":  None,
         }
-
-        # Opção de saída
         if opcao == "0":
             print("\n  Encerrando. Até logo!\n")
             break
-
-        # Se a opção existe
         elif opcao in dispatch:
             try:
-                # Executa a função e mede o tempo
                 measure_time(dispatch[opcao])
             except KeyboardInterrupt:
                 print("\n  (interrompido)")
             except Exception as exc:
                 print(f"\n  ⚠  Erro: {exc}")
-
-        # Opção inválida
         else:
             print("  ⚠  Opção inválida.")

@@ -1,11 +1,3 @@
-# ============================================================
-#  Algoritmos de Ordenação — implementados do zero
-#  1. Bubble Sort  (O(n²))
-#  2. Merge Sort   (O(n log n))
-# ============================================================
-
-
-# ── 1. BUBBLE SORT ──────────────────────────────────────────
 def bubble_sort(arr, key=None, reverse=False):
     """
     Ordena lista usando Bubble Sort.
@@ -14,36 +6,27 @@ def bubble_sort(arr, key=None, reverse=False):
     - Retorna (lista_ordenada, nº_comparações)
     """
 
-    arr = list(arr)  # cópia da lista
+    arr = list(arr)
     n = len(arr)
-    cmp = 0          # contador de comparações
+    cmp = 0 
 
     get = key if key else lambda x: x
 
-    # Percorre a lista várias vezes
     for i in range(n):
         swapped = False
 
-        # Compara elementos vizinhos
         for j in range(0, n - i - 1):
             cmp += 1
 
             a = get(arr[j])
             b = get(arr[j + 1])
-
-            # Troca se estiver fora de ordem
             if (a > b) if not reverse else (a < b):
                 arr[j], arr[j + 1] = arr[j + 1], arr[j]
                 swapped = True
-
-        # Se não houve troca, já está ordenado
         if not swapped:
             break
 
     return arr, cmp
-
-
-# ── 2. MERGE SORT ───────────────────────────────────────────
 def merge_sort(arr, key=None, reverse=False):
     """
     Ordenação eficiente (divide e conquista)
@@ -52,11 +35,9 @@ def merge_sort(arr, key=None, reverse=False):
     """
 
     arr = list(arr)
-    cmp_count = [0]  # lista para mutabilidade
+    cmp_count = [0]
 
     get = key if key else lambda x: x
-
-    # ── Função de merge ──
     def merge(left, right):
         result = []
         i = j = 0
@@ -73,14 +54,10 @@ def merge_sort(arr, key=None, reverse=False):
             else:
                 result.append(right[j])
                 j += 1
-
-        # Junta o resto
         result.extend(left[i:])
         result.extend(right[j:])
 
         return result
-
-    # ── Recursão ──
     def _sort(lst):
         if len(lst) <= 1:
             return lst
@@ -95,9 +72,6 @@ def merge_sort(arr, key=None, reverse=False):
     sorted_arr = _sort(arr)
 
     return sorted_arr, cmp_count[0]
-
-
-# ── BENCHMARK ───────────────────────────────────────────────
 def benchmark_sorts(arr, key=None, reverse=False):
     """
     Compara Bubble Sort vs Merge Sort
@@ -108,13 +82,10 @@ def benchmark_sorts(arr, key=None, reverse=False):
     """
 
     import time
-
-    # ── Bubble ──
     t0 = time.time()
     _, cmp_b = bubble_sort(arr, key=key, reverse=reverse)
     t_bubble = time.time() - t0
-
-    # ── Merge ──
+    
     t0 = time.time()
     _, cmp_m = merge_sort(arr, key=key, reverse=reverse)
     t_merge = time.time() - t0
